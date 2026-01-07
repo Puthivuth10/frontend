@@ -62,9 +62,10 @@ export function CustomerDialog({ customer, open, onOpenChange, onSuccess }: Cust
 
     try {
       const token = localStorage.getItem("token")
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api"
       const url = customer
-        ? `http://127.0.0.1:8000/api/customers/${customer.customerId}/`
-        : "http://127.0.0.1:8000/api/customers/"
+        ? `${apiUrl}/customers/${customer.customerId}/`
+        : `${apiUrl}/customers/`
 
       const method = customer ? "PUT" : "POST"
 

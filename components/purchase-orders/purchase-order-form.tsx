@@ -114,9 +114,10 @@ export function PurchaseOrderForm({ invoice, onSuccess, onCancel }: PurchaseOrde
   const loadData = async () => {
     try {
       const token = localStorage.getItem("token")
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api"
       
       // Fetch customers
-      const customersRes = await fetch("http://127.0.0.1:8000/api/customers/", {
+      const customersRes = await fetch(`${apiUrl}/customers/`, {
         headers: { Authorization: `Token ${token}` },
       })
       if (customersRes.ok) {
@@ -124,7 +125,7 @@ export function PurchaseOrderForm({ invoice, onSuccess, onCancel }: PurchaseOrde
       }
 
       // Fetch products
-      const productsRes = await fetch("http://127.0.0.1:8000/api/products/", {
+      const productsRes = await fetch(`${apiUrl}/products/`, {
         headers: { Authorization: `Token ${token}` },
       })
       if (productsRes.ok) {
@@ -198,7 +199,8 @@ export function PurchaseOrderForm({ invoice, onSuccess, onCancel }: PurchaseOrde
 
     try {
       const token = localStorage.getItem("token")
-      const response = await fetch("http://127.0.0.1:8000/api/customers/", {
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api"
+      const response = await fetch(`${apiUrl}/customers/`, {
         method: "POST",
         headers: {
           Authorization: `Token ${token}`,
@@ -274,9 +276,10 @@ export function PurchaseOrderForm({ invoice, onSuccess, onCancel }: PurchaseOrde
       console.log("Submitting invoice data:", invoiceData)
 
       let response
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api"
       if (invoice) {
         // Update existing invoice
-        response = await fetch(`http://127.0.0.1:8000/api/invoices/${invoice.invoiceId}/`, {
+        response = await fetch(`${apiUrl}/invoices/${invoice.invoiceId}/`, {
           method: "PUT",
           headers: {
             Authorization: `Token ${token}`,
@@ -286,7 +289,7 @@ export function PurchaseOrderForm({ invoice, onSuccess, onCancel }: PurchaseOrde
         })
       } else {
         // Create new invoice
-        response = await fetch("http://127.0.0.1:8000/api/invoices/", {
+        response = await fetch(`${apiUrl}/invoices/`, {
           method: "POST",
           headers: {
             Authorization: `Token ${token}`,

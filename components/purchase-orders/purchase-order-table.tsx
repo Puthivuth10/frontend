@@ -71,7 +71,8 @@ export function PurchaseOrderTable() {
   const fetchInvoices = async () => {
     try {
       const token = localStorage.getItem("token")
-      const response = await fetch("http://127.0.0.1:8000/api/invoices/", {
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api"
+      const response = await fetch(`${apiUrl}/invoices/`, {
         headers: {
           Authorization: `Token ${token}`,
           "Content-Type": "application/json",
@@ -126,7 +127,8 @@ export function PurchaseOrderTable() {
 
     try {
       const token = localStorage.getItem("token")
-      const response = await fetch(`http://127.0.0.1:8000/api/invoices/${invoiceId}/check_payment/`, {
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api"
+      const response = await fetch(`${apiUrl}/invoices/${invoiceId}/check_payment/`, {
         method: "POST",
         headers: {
           Authorization: `Token ${token}`,
@@ -199,7 +201,8 @@ export function PurchaseOrderTable() {
 
     try {
       const token = localStorage.getItem("token")
-      const response = await fetch(`http://127.0.0.1:8000/api/invoices/${invoice.invoiceId}/`, {
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api"
+      const response = await fetch(`${apiUrl}/invoices/${invoice.invoiceId}/`, {
         method: "PATCH",
         headers: {
           Authorization: `Token ${token}`,
@@ -227,7 +230,8 @@ export function PurchaseOrderTable() {
 
     try {
       const token = localStorage.getItem("token")
-      const response = await fetch(`http://127.0.0.1:8000/api/invoices/${invoiceId}/`, {
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api"
+      const response = await fetch(`${apiUrl}/invoices/${invoiceId}/`, {
         method: "DELETE",
         headers: {
           Authorization: `Token ${token}`,

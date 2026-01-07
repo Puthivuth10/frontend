@@ -35,7 +35,8 @@ export function CustomersTable() {
   const fetchCustomers = async () => {
     try {
       const token = localStorage.getItem("token")
-      const response = await fetch("http://127.0.0.1:8000/api/customers/", {
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api"
+      const response = await fetch(`${apiUrl}/customers/`, {
         headers: {
           Authorization: `Token ${token}`,
           "Content-Type": "application/json",
@@ -64,7 +65,8 @@ export function CustomersTable() {
 
     try {
       const token = localStorage.getItem("token")
-      const response = await fetch(`http://127.0.0.1:8000/api/customers/${customerId}/`, {
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api"
+      const response = await fetch(`${apiUrl}/customers/${customerId}/`, {
         method: "DELETE",
         headers: {
           Authorization: `Token ${token}`,

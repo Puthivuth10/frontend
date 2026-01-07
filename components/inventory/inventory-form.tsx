@@ -95,9 +95,10 @@ export function InventoryForm({ item, onSubmit, onCancel, onDelete }: InventoryF
     const fetchData = async () => {
       try {
         const token = localStorage.getItem("token")
+        const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api"
         
         // Fetch sources
-        const sourcesResponse = await fetch("http://127.0.0.1:8000/api/sources/", {
+        const sourcesResponse = await fetch(`${apiUrl}/sources/`, {
           headers: {
             "Authorization": `Token ${token}`,
             "Content-Type": "application/json",
@@ -109,7 +110,7 @@ export function InventoryForm({ item, onSubmit, onCancel, onDelete }: InventoryF
         }
 
         // Fetch categories
-        const categoriesResponse = await fetch("http://127.0.0.1:8000/api/categories/", {
+        const categoriesResponse = await fetch(`${apiUrl}/categories/`, {
           headers: {
             "Authorization": `Token ${token}`,
             "Content-Type": "application/json",
@@ -121,7 +122,7 @@ export function InventoryForm({ item, onSubmit, onCancel, onDelete }: InventoryF
         }
 
         // Fetch subcategories
-        const subcategoriesResponse = await fetch("http://127.0.0.1:8000/api/subcategories/", {
+        const subcategoriesResponse = await fetch(`${apiUrl}/subcategories/`, {
           headers: {
             "Authorization": `Token ${token}`,
             "Content-Type": "application/json",
@@ -210,7 +211,8 @@ export function InventoryForm({ item, onSubmit, onCancel, onDelete }: InventoryF
   const handleCreateSupplier = async () => {
     try {
       const token = localStorage.getItem("token")
-      const response = await fetch("http://127.0.0.1:8000/api/sources/", {
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api"
+      const response = await fetch(`${apiUrl}/sources/`, {
         method: "POST",
         headers: {
           "Authorization": `Token ${token}`,
@@ -244,7 +246,8 @@ export function InventoryForm({ item, onSubmit, onCancel, onDelete }: InventoryF
   const handleCreateCategory = async () => {
     try {
       const token = localStorage.getItem("token")
-      const response = await fetch("http://127.0.0.1:8000/api/categories/", {
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api"
+      const response = await fetch(`${apiUrl}/categories/`, {
         method: "POST",
         headers: {
           "Authorization": `Token ${token}`,
@@ -277,7 +280,8 @@ export function InventoryForm({ item, onSubmit, onCancel, onDelete }: InventoryF
     
     try {
       const token = localStorage.getItem("token")
-      const response = await fetch("http://127.0.0.1:8000/api/subcategories/", {
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api"
+      const response = await fetch(`${apiUrl}/subcategories/`, {
         method: "POST",
         headers: {
           "Authorization": `Token ${token}`,

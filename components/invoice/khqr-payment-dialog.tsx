@@ -87,8 +87,9 @@ export function KHQRPaymentDialog({
     
     try {
       const token = localStorage.getItem('token')
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api"
       const response = await fetch(
-        `http://localhost:8000/api/invoices/${invoice.invoiceId}/generate_khqr/`,
+        `${apiUrl}/invoices/${invoice.invoiceId}/generate_khqr/`,
         {
           method: 'POST',
           headers: {
@@ -122,8 +123,9 @@ export function KHQRPaymentDialog({
     
     try {
       const token = localStorage.getItem('token')
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api"
       const response = await fetch(
-        `http://localhost:8000/api/invoices/${invoice.invoiceId}/check_payment/`,
+        `${apiUrl}/invoices/${invoice.invoiceId}/check_payment/`,
         {
           method: 'POST',
           headers: {
@@ -311,8 +313,9 @@ export function KHQRPaymentDialog({
                   if (confirm('Have you verified the payment was received in your Bakong account? This will mark the invoice as paid.')) {
                     try {
                       const token = localStorage.getItem('token')
+                      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api"
                       const response = await fetch(
-                        `http://localhost:8000/api/invoices/${invoice.invoiceId}/mark_as_paid/`,
+                        `${apiUrl}/invoices/${invoice.invoiceId}/mark_as_paid/`,
                         {
                           method: 'POST',
                           headers: {

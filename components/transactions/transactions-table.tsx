@@ -35,7 +35,8 @@ export function TransactionsTable() {
   const fetchTransactions = async () => {
     try {
       const token = localStorage.getItem("token")
-      const response = await fetch("http://127.0.0.1:8000/api/transactions/", {
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api"
+      const response = await fetch(`${apiUrl}/transactions/`, {
         headers: {
           Authorization: `Token ${token}`,
           "Content-Type": "application/json",

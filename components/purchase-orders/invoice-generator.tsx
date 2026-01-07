@@ -100,8 +100,9 @@ export function InvoiceGenerator({ invoice, onClose }: InvoiceGeneratorProps) {
     setLoadingQR(true)
     try {
       const token = localStorage.getItem('token')
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api"
       const response = await fetch(
-        `http://localhost:8000/api/invoices/${invoice.invoiceId}/generate_khqr/`,
+        `${apiUrl}/invoices/${invoice.invoiceId}/generate_khqr/`,
         {
           method: 'POST',
           headers: {
@@ -128,7 +129,8 @@ export function InvoiceGenerator({ invoice, onClose }: InvoiceGeneratorProps) {
   const fetchUserProfile = async () => {
     try {
       const token = localStorage.getItem("token")
-      const response = await fetch("http://127.0.0.1:8000/api/user-profiles/", {
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api"
+      const response = await fetch(`${apiUrl}/user-profiles/`, {
         headers: { Authorization: `Token ${token}` },
       })
       if (response.ok) {

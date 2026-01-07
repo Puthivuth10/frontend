@@ -66,8 +66,9 @@ export function InvoicePreview({ invoice }: InvoicePreviewProps) {
       setLoadingQR(true)
       try {
         const token = localStorage.getItem('token')
+        const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api"
         const response = await fetch(
-          `http://localhost:8000/api/invoices/${invoice.invoiceId}/generate_khqr/`,
+          `${apiUrl}/invoices/${invoice.invoiceId}/generate_khqr/`,
           {
             method: 'POST',
             headers: {
@@ -111,9 +112,10 @@ export function InvoicePreview({ invoice }: InvoicePreviewProps) {
       console.log('[Invoice Preview] Checking payment status on load...')
       try {
         const token = localStorage.getItem('token')
+        const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api"
         console.log('[Invoice Preview] Making API call to check payment...')
         const response = await fetch(
-          `http://localhost:8000/api/invoices/${invoice.invoiceId}/check_payment/`,
+          `${apiUrl}/invoices/${invoice.invoiceId}/check_payment/`,
           {
             method: 'POST',
             headers: {

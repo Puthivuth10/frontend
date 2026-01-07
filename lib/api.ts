@@ -48,7 +48,10 @@ interface ApiSource {
   address?: string
 }
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_DJANGO_API_URL || process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000"
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || process.env.NEXT_PUBLIC_DJANGO_API_URL || "http://127.0.0.1:8000"
+
+// Export for use in components
+export const getApiBaseUrl = () => API_BASE_URL
 
 // Helper to build correct API URLs
 function buildApiUrl(endpoint: string): string {

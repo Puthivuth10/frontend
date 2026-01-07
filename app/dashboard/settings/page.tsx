@@ -37,7 +37,8 @@ export default function SettingsPage() {
         setUserId(user.id)
         
         // Fetch user profile
-        const response = await fetch("http://127.0.0.1:8000/api/user-profiles/", {
+        const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api"
+        const response = await fetch(`${apiUrl}/user-profiles/`, {
           headers: { Authorization: `Token ${token}` },
         })
         
@@ -83,12 +84,13 @@ export default function SettingsPage() {
       formData.append("taxId", profileData.taxId)
 
       // Check if profile exists
-      const checkResponse = await fetch("http://127.0.0.1:8000/api/user-profiles/", {
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api"
+      const checkResponse = await fetch(`${apiUrl}/user-profiles/`, {
         headers: { Authorization: `Token ${token}` },
       })
       
       let method = "POST"
-      let url = "http://127.0.0.1:8000/api/user-profiles/"
+      let url = `${apiUrl}/user-profiles/`
       
       if (checkResponse.ok) {
         const profiles = await checkResponse.json()
@@ -96,7 +98,7 @@ export default function SettingsPage() {
         
         if (existingProfile && profileId) {
           method = "PUT"
-          url = `http://127.0.0.1:8000/api/user-profiles/${profileId}/`
+          url = `${apiUrl}/user-profiles/${profileId}/`
         }
       }
 
